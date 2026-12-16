@@ -85,7 +85,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
 
     private fun addMessage(who: String, text: String) {
-        runOnUiThread { chat.append("\n$who:\n$text\n") }
+        runOnUiThread { chat.append("\n$who:\n$text\n"); if (who == "Aqlli Ustoz" && ::tts.isInitialized) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "aqlli-reply") }
     }
 
     private fun ask(text: String) {
